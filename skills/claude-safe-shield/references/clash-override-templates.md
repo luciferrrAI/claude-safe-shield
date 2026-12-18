@@ -70,8 +70,10 @@ function main(config) {
     }
   }
 
-  // 4. 防海外 DNS 被国内运营商透明劫持
+  // 4. 关闭 IPv6（堵死国内原生 IPv6 侧漏 + 防止无 IPv6 路由器下豆包等国内网站断连）并防海外 DNS 劫持
+  config.ipv6 = false;
   config.dns = config.dns || {};
+  config.dns.ipv6 = false;
   config.dns["enhanced-mode"] = "fake-ip";
   config.dns["respect-rules"] = true;
   config.dns.nameserver = [

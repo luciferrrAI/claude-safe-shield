@@ -51,7 +51,8 @@ description: >-
    - `DOMAIN,api.ipify.org` 与 `DOMAIN,ipinfo.io`（**双探针专属路由**：供启动前 IP 保险丝实时校验 Claude 通道真实出口 IP）
 2. **链式代理连通性实测与自动回退**：
    - 若用户要求链式代理（`dialer-proxy`），先实测延迟/连通性；若发现前置机场屏蔽了落地节点的非标高位端口（全部 `Timeout`，而本机 `nc -zv` 直连落地端口可通），主动说明原因并切换为**精准分流直连该固定节点**（国内直连、其他外网走机场、仅 Claude 走固定 VPS）。
-3. **消除海外 DNS 运营商劫持**：
+3. **关闭 IPv6 防侧漏与国内断流 + 消除海外 DNS 运营商劫持**：
+   - 将顶层 `ipv6: false` 与 `dns.ipv6: false` 关闭（若存在 `mihomo.yaml` 基础配置也一并设为 `ipv6: false`）：既彻底堵死国内宽带/手机热点原生 IPv6 侧漏风险，又解决无 IPv6 路由器下开启 TUN 访问豆包等国内网站报 `ERR_CONNECTION_CLOSED` 的断连问题；
    - 确保开启 `fake-ip`，将 `dns.nameserver` 设为加密 DoH（`https://1.1.1.1/dns-query`、`https://8.8.8.8/dns-query`，移除易被国内运营商透明劫持的明文 UDP `1.1.1.1`/`8.8.8.8`），开启 `respect-rules: true`，并确保 `proxy-server-nameserver` 非空（如阿里/腾讯 DoH）防死循环。
 4. **提醒开启 TUN（虚拟网卡 / 增强模式）**，并确认兜底组（如 `漏网之鱼`）指向海外代理而非 `DIRECT`。
 

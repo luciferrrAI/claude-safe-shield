@@ -19,6 +19,7 @@
    - 检测我本机正在使用的代理客户端（如 Clash Party / Mihomo Party / Clash Verge Rev / Surge）。
    - 生成并启用全局覆写（不要直接改原订阅文件以免更新丢失）：将 anthropic.com、claude.ai、claude.com、claudeusercontent.com、hcaptcha.com、challenges.cloudflare.com 以及双探针域名 api.ipify.org、ipinfo.io 全部锁死走我上面提供的固定节点（若配置链式代理 dialer-proxy 超时但本机可直连该节点端口，则自动切换为精准分流直连该固定节点）。
    - 检查原配置是否包含国内直连分流规则；若用户使用的是纯单节点自建配置（缺少国内规则），自动在 MATCH 前补上 GEOSITE,cn,DIRECT 与 GEOIP,CN,DIRECT，防止开启 TUN 后刷抖音/微信偷跑 VPS 流量。
+   - 关闭 IPv6（设置顶层 ipv6: false 与 dns.ipv6: false），既堵死国内原生 IPv6 侧漏，又防止无 IPv6 路由器下开启 TUN 访问豆包等国内网站断连（ERR_CONNECTION_CLOSED）。
    - 将 DNS 设为 fake-ip + respect-rules: true，海外 nameserver 仅保留加密 DoH（https://1.1.1.1/dns-query、https://8.8.8.8/dns-query）防止国内运营商劫持，同时确保 proxy-server-nameserver 包含国内加密 DoH 防死循环。
    - 提醒并协助确认开启 TUN（虚拟网卡/增强模式），并在终端实测 curl -s --http1.1 --max-time 6 https://api.ipify.org 与 https://ipinfo.io/ip 均返回我的固定出口 IP。
 
