@@ -7,7 +7,7 @@
 ## 一、Clash Party / Clash Verge Rev 全局 JavaScript 覆写模板
 
 > **为什么推荐 JavaScript 全局覆写？**
-> 不会修改原始机场订阅文件，机场订阅自动更新时不会丢失配置；且能自动兼容不同机场的策略组名称。
+> 不会修改原始机场订阅文件，订阅更新后仍需复核最终配置；且能自动兼容不同机场的策略组名称。
 
 ### 场景 A：固定节点本机可直连（如自建 VPS / 直连专线）—— 最稳推荐
 
@@ -142,3 +142,12 @@ DOMAIN,api.ipify.org,Claude-固定出口
 DOMAIN,ipinfo.io,Claude-固定出口
 ```
 开启 Surge 的 **增强模式（Enhanced Mode）** 即可接管终端与 Orca 子进程。
+
+## 持久化与重启验收
+
+适用于 macOS Clash Party。以下脚本从 Skill 根目录运行，依赖 Ruby 和 curl。默认配置目录为 `~/Library/Application Support/mihomo-party`，可将实际目录作为脚本第一个参数。
+
+1. **先诊断**。运行 `bash scripts/check_party_ipv6.sh`。对照故障时间、应用进程、目标域名解析地址与内核日志中的 IPv6 `no route to host`，再用 IPv4 对照测试。仅有 AAAA 记录不能证明连接失败。若检查通过且无对应错误，继续排查 DNS、分流和浏览器。
+2. **修复配置来源**。获准修复后，备份 `mihomo.yaml` 和待改的覆写文件。告知代理会短暂中断，正常退出 Clash Party，确认主进程退出后重新读取文件。保留其他字段，将基础配置和启用的全局覆写中的顶层 `ipv6` 与 `dns.ipv6` 均设为布尔值 `false`。核对差异，避免新增重复键。不要直接修改自动生成的 `work/config.yaml`。
+3. **重新启动并验收**。启动 Clash Party，等待内核就绪后再次运行脚本。它检查基础配置、生成配置及当前进程控制接口的顶层 IPv6 状态。核对 TUN 和分流模式保持原值。若检查失败，复核配置合并顺序、覆写绑定和实际控制接口路径。若启动失败，退出后恢复备份并重新启动。
+4. **复测原故障**。运行 `curl --noproxy '*' -4 -sSL --max-time 10 -o /dev/null -w '%{http_code} %{remote_ip}\n' https://www.douyin.com/`，再去掉 `-4` 对照。两次请求仍可能经 TUN。结合日志确认国内直连，并复测原浏览器页面。HTTP 200 仅说明该请求成功。软件升级、切换订阅或重新生成配置后再次执行检查。
