@@ -5,12 +5,11 @@ permissions:
 jobs:
   test:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        shell: [powershell, pwsh]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - shell: ${{ matrix.shell }}
+      - shell: powershell
+        run: ./tests/windows.ps1
+      - shell: pwsh
         run: ./tests/windows.ps1
