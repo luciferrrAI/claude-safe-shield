@@ -74,7 +74,7 @@ cp -R skills/claude-safe-shield ~/.agents/skills/
 ```
 *(Antigravity 用户也可放入 `~/.gemini/config/skills/claude-safe-shield`。)*
 
-### 方式三：零安装版（macOS / Linux）
+### 方式三：纯提示词版（Windows / macOS / Linux / WSL2）
 甚至不用装 Skill！直接打开仓库里的 [PROMPT-FOR-FANS.md](./PROMPT-FOR-FANS.md)，复制里面的提示词发给你的 Codex / Antigravity 即可。
 
 ---
