@@ -89,7 +89,34 @@ AI 就会自动检测你电脑上的 Clash Party / Clash Verge Rev / Surge，自
 
 ---
 
-## macOS / Linux 如何更换固定 IP 或卸载？
+## 🌐 独立浏览器防漏 & 首次安全登录保姆级清单
+
+Claude CLI 首次登录会拉起浏览器完成授权，网页端比纯 CLI 多一层浏览器检测。按下面 **5 步**操作最稳（全程约 1 分钟）：
+
+1. **新建独立的干净 Chrome Profile（不与日常浏览混用）**
+   - 打开 Chrome，点窗口右上角头像 → 最底部 **`+ 添加`（Add）** → 选择 **「在不登录账号的情况下继续」**；
+   - 命名为 `Claude专用` 并完成，避免同步旧插件、国内网站历史和 Cookie。
+2. **安装 `WebRTC Control` 防漏插件**
+   - 在新建的 `Claude专用` 窗口里打开 [Chrome 网上应用店](https://chromewebstore.google.com/)，搜索并安装 **`WebRTC Control`**（或 `WebRTC Leak Prevent`）；
+   - 点右上角拼图图标将其固定，确认图标处于**开启状态**。
+   - *(注：如果之后在日常 Chrome 窗口打开 IP 检测站看到 WebRTC 提示“可能泄露”，先核对显示的是否为你的代理节点 IP 而非本地真实 IP，以及是否切回了 `Claude专用` 窗口；纯 CLI 调用本身无 WebRTC 协议。)*
+3. **检查代理兜底分组与开关**
+   - 确认代理客户端处于 **「规则」模式 + 开启「虚拟网卡 / TUN」**，且 **IPv6 已关闭**；
+   - 检查代理组中的 **`漏网之鱼`（兜底规则）** 指向你的海外代理分组而非 `DIRECT`（避免登录时的验证或 CDN 子域名掉回直连）。
+4. **使用 `BROWSER=echo claude` 无污染授权登录**
+   - 在终端运行 `BROWSER=echo claude`（Windows 用户先确认在已装保险丝的 PowerShell 里运行 `claude`）；
+   - 它不会自动拉起旧浏览器，而是直接打印授权链接；把链接复制到 **`Claude专用`** 窗口里打开并完成授权即可。
+5. **拒绝主目录全局授权（Safety Check）**
+   - 首次启动若当前目录是用户主目录（`~`），在 Safety Check 界面直接按回车选 **`No, exit`**；
+   - 日常仅在**具体项目文件夹**或 **Orca Git Worktree** 里运行 Claude，这样原生沙盒才能把写入范围牢牢锁在单个项目内。
+
+---
+
+## ❓ 常见问题
+
+- **在 Orca 里让 Claude 抓取国内链接（如抖音分享页）会泄漏国内 IP 给 Anthropic 吗？**
+  - **不会**。抓国内网页的请求在本地命中直连规则直接发给国内站点（不浪费 VPS 流量），而 Claude CLI 与 Anthropic API 的通信仍独立走你的固定海外出口。
+- **macOS / Linux 如何更换固定 IP 或卸载？**
 
 - **更换新的固定出口 IP**：直接对 AI 说“帮我把 Claude 护盾的固定节点换成 `xxx`”，或运行：
   ```bash
